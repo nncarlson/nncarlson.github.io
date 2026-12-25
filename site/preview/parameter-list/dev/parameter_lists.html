@@ -1,0 +1,933 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="prev" title="ParameterList installation guide" href="installation_guide.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Parameter List User Guide - Parameter List 1.0.0-dev+g61d6484 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=9f66fceb" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Parameter List 1.0.0-dev+g61d6484 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Parameter List 1.0.0-dev+g61d6484 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation_guide.html">Installation Guide</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">User Guide</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/parameter_lists.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="parameter-list-user-guide">
+<h1>Parameter List User Guide<a class="headerlink" href="#parameter-list-user-guide" title="Link to this heading">¶</a></h1>
+<p>A <strong>parameter list</strong> is a hierarchical data structure consisting of parameter name/value pairs. It provides a structured way to pass data between program units. This is particularly useful when long argument lists would otherwise be required or when heterogeneous arguments must be encapsulated within a single interface type. The implementation is modeled after the <code class="docutils literal notranslate"><span class="pre">Teuchos::ParameterList</span></code> C++ class. It is intended for lightweight data such as scalars and small arrays. It is not designed as a general-purpose container for large data.</p>
+<p>The module <code class="docutils literal notranslate"><span class="pre">parameter_list_type</span></code> defines the data structure and associated procedures. The module <code class="docutils literal notranslate"><span class="pre">parameter_list_json</span></code> provides additional procedures for input/output using JSON-formatted text.</p>
+<section id="core-capabilities">
+<h2>Core Capabilities<a class="headerlink" href="#core-capabilities" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p><strong>Value Types</strong>: Values may be scalars, rank-1 arrays, or rank-2 arrays of arbitrary type and kind. Values may also be parameter lists (sublists), enabling hierarchical organization of data.</p>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>Values of arbitrary derived type may be stored in a parameter list.
+The <code class="docutils literal notranslate"><span class="pre">set</span></code> and <code class="docutils literal notranslate"><span class="pre">get</span></code> procedures use shallow copy semantics, so
+derived types containing allocatable or pointer components require
+careful handling. Such values are not representable in JSON input/output.</p>
+</div>
+</li>
+<li><p><strong>Polymorphic Interfaces</strong>: Parameter lists provide a single interface type for procedures in abstract base classes, allowing structured arguments to be passed through polymorphic variables without knowledge of the dynamic type.</p></li>
+<li><p><strong>JSON Support</strong>: Parameter lists may be constructed programmatically via <code class="docutils literal notranslate"><span class="pre">set</span></code> calls or populated from JSON-formatted input text.</p></li>
+</ul>
+<div class="admonition-relationship-to-json admonition">
+<p class="admonition-title">Relationship to JSON</p>
+<p>The parameter list structure resembles JSON in its representation of
+hierarchical name/value data. JSON permits jagged arrays and
+heterogeneous element types. While this flexibility is appropriate
+for data interchange, it does not align with Fortran’s strongly typed,
+regular array model. Parameter lists therefore represent arrays as
+regular, single-type Fortran arrays, enabling direct use without
+additional structural or type checks.</p>
+<p>At the same time, parameter lists can represent values that JSON
+cannot express natively, including complex numbers and other
+Fortran-specific types. Within a Fortran application, parameter
+lists provide a representation that is both consistent with the
+language’s type system and capable of expressing values outside
+JSON’s native model.</p>
+</div>
+</section>
+<section id="a-simple-example">
+<h2>A simple example<a class="headerlink" href="#a-simple-example" title="Link to this heading">¶</a></h2>
+<p>The following example illustrates basic usage.</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="k">use </span><span class="n">parameter_list_type</span>
+
+<span class="k">type</span><span class="p">(</span><span class="n">parameter_list</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">plist</span>
+<span class="k">type</span><span class="p">(</span><span class="n">parameter_list</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">sublist</span>
+<span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span>
+<span class="kt">character</span><span class="p">(:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+
+<span class="c">!! Parameter lists come into existence well-defined and empty.</span>
+<span class="c">!! Define some parameters; note the different types and ranks.</span>
+<span class="k">call </span><span class="n">plist</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'page'</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="k">call </span><span class="n">plist</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'size'</span><span class="p">,</span><span class="w"> </span><span class="mf">1.4</span><span class="p">)</span>
+<span class="k">call </span><span class="n">plist</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'color'</span><span class="p">,</span><span class="w"> </span><span class="s1">'blue'</span><span class="p">)</span>
+<span class="k">call </span><span class="n">plist</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'boundingbox'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">90</span><span class="p">])</span>
+<span class="k">call </span><span class="n">plist</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'crop'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.)</span>
+
+<span class="c">!! Replace an existing parameter value with a different value</span>
+<span class="c">!! of different type, but same rank.</span>
+<span class="k">call </span><span class="n">plist</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'size'</span><span class="p">,</span><span class="w"> </span><span class="s1">'default'</span><span class="p">)</span>
+
+<span class="c">!! Retrieve a specific parameter value; its type must match P.</span>
+<span class="k">call </span><span class="n">plist</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">'page'</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
+
+<span class="c">!! Retrieve a parameter that is not defined;</span>
+<span class="c">!! it is created with the specified default value</span>
+<span class="k">call </span><span class="n">plist</span><span class="p">%</span><span class="n">get</span><span class="p">(</span><span class="s1">'font'</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="o">=</span><span class="s1">'courier'</span><span class="p">)</span>
+
+<span class="c">!! Create a sublist parameter named 'picture'</span>
+<span class="n">sublist</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">plist</span><span class="p">%</span><span class="n">sublist</span><span class="p">(</span><span class="s1">'picture'</span><span class="p">)</span>
+
+<span class="c">!! Define a parameter in the sublist</span>
+<span class="k">call </span><span class="n">sublist</span><span class="p">%</span><span class="n">set</span><span class="p">(</span><span class="s1">'origin'</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Instead of populating a parameter list through set calls, the parameters
+can be read from a JSON format text file. Suppose the file <code class="docutils literal notranslate"><span class="pre">input.json</span></code>
+contains the following text:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.4</span><span class="p">,</span><span class="w"> </span><span class="nt">"color"</span><span class="p">:</span><span class="w"> </span><span class="s2">"blue"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"boundingbox"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">90</span><span class="p">],</span><span class="w"> </span><span class="nt">"crop"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"picture"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"origin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Then this code will populate a parameter list with the same values.</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="k">use </span><span class="n">parameter_list_type</span>
+<span class="k">use </span><span class="n">parameter_list_json</span>
+
+<span class="k">type</span><span class="p">(</span><span class="n">parameter_list</span><span class="p">),</span><span class="w"> </span><span class="k">pointer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">plist</span>
+<span class="kt">character</span><span class="p">(:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">errmsg</span>
+<span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">unit</span>
+
+<span class="k">open</span><span class="p">(</span><span class="n">newunit</span><span class="o">=</span><span class="n">unit</span><span class="p">,</span><span class="k">file</span><span class="o">=</span><span class="s1">'input.json'</span><span class="p">,</span><span class="n">status</span><span class="o">=</span><span class="s1">'old'</span><span class="p">,</span><span class="n">action</span><span class="o">=</span><span class="s1">'read'</span><span class="p">,</span><span class="nb">access</span><span class="o">=</span><span class="s1">'stream'</span><span class="p">)</span>
+<span class="k">call </span><span class="n">parameter_list_from_json_stream</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">plist</span><span class="p">,</span><span class="w"> </span><span class="n">errmsg</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The two approaches can be combined: a parameter list read from a file may
+be modified using <code class="docutils literal notranslate"><span class="pre">set</span></code>, and additional parameters may be added from JSON
+input.</p>
+</section>
+<section id="the-parameter-list-derived-type">
+<h2>The parameter_list derived type<a class="headerlink" href="#the-parameter-list-derived-type" title="Link to this heading">¶</a></h2>
+<p>The derived type <code class="docutils literal notranslate"><span class="pre">parameter_list</span></code> implements the parameter list data
+structure.  It has the following properties.</p>
+<ul class="simple">
+<li><p>Scalar assignment is defined for <code class="docutils literal notranslate"><span class="pre">parameter_list</span></code> variables with the
+expected semantics. The left-hand side is first deleted, and then defined
+with the same parameters and values as the right-hand side, becoming an
+independent copy; see the <a class="reference internal" href="#caution">caution</a> below on derived type values.</p></li>
+<li><p>The structure constructor <code class="docutils literal notranslate"><span class="pre">parameter_list()</span></code> evaluates to an empty
+parameter list, and <code class="docutils literal notranslate"><span class="pre">parameter_list</span></code> variables come into existence as
+empty parameter lists.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parameter_list</span></code> objects are properly finalized when they are deallocated
+or otherwise cease to exist.</p></li>
+</ul>
+<section id="type-bound-subroutines">
+<h3>Type-bound subroutines<a class="headerlink" href="#type-bound-subroutines" title="Link to this heading">¶</a></h3>
+<p>In the signatures below, <code class="docutils literal notranslate"><span class="pre">plist</span></code> is a <code class="docutils literal notranslate"><span class="pre">parameter_list</span></code> object. Square
+brackets enclose optional arguments.</p>
+<p>Many of the following subroutines provide the optional intent-out arguments
+<code class="docutils literal notranslate"><span class="pre">stat</span></code> and <code class="docutils literal notranslate"><span class="pre">errmsg</span></code>. If <code class="docutils literal notranslate"><span class="pre">stat</span></code> is present, it is assigned 0 on success
+and a non-zero value on error. If an error occurs and <code class="docutils literal notranslate"><span class="pre">errmsg</span></code> is present,
+it is assigned an explanatory message. If <code class="docutils literal notranslate"><span class="pre">stat</span></code> is not present and an error
+occurs, the error message is written to the preconnected error unit and
+execution is terminated.</p>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call plist%set(name, value [,stat [,errmsg]])
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Define a parameter with the specified <code class="docutils literal notranslate"><span class="pre">name</span></code> and assign it the specified
+<code class="docutils literal notranslate"><span class="pre">value</span></code>, which may be a scalar or rank-1 or rank-2 array of any type.
+A copy of the value, created by sourced allocation, is stored
+in the parameter list; see the <a class="reference internal" href="#caution">caution</a> below for derived type values.
+If the parameter already exists, it must not be a sublist parameter and
+its existing value must have the same rank as <code class="docutils literal notranslate"><span class="pre">value</span></code>, but not
+necessarily the same type; its value is overwritten with <code class="docutils literal notranslate"><span class="pre">value</span></code>.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call plist%get(name, value [,stat [,errmsg]] [,default])
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Retrieve the value of the parameter <code class="docutils literal notranslate"><span class="pre">name</span></code>. A copy of the value is
+returned in <code class="docutils literal notranslate"><span class="pre">value</span></code>, which may be a scalar, or rank-1 or rank-2 array
+of the following intrinsic types: <code class="docutils literal notranslate"><span class="pre">integer(int32)</span></code>, <code class="docutils literal notranslate"><span class="pre">integer(int64)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">real(real32)</span></code>, <code class="docutils literal notranslate"><span class="pre">real(real64)</span></code>, <code class="docutils literal notranslate"><span class="pre">complex(real32)</span></code>, <code class="docutils literal notranslate"><span class="pre">complex(real64)</span></code>,
+default <code class="docutils literal notranslate"><span class="pre">logical</span></code>, and default <code class="docutils literal notranslate"><span class="pre">character</span></code>.
+The kind parameters are those from the intrinsic module
+<code class="docutils literal notranslate"><span class="pre">iso_fortran_env</span></code>. An array <code class="docutils literal notranslate"><span class="pre">value</span></code> must be allocatable and
+a character <code class="docutils literal notranslate"><span class="pre">value</span></code> must be deferred-length allocatable. In these latter
+cases, <code class="docutils literal notranslate"><span class="pre">value</span></code> is allocated with the proper size/length to hold the
+parameter value. If present, the optional argument <code class="docutils literal notranslate"><span class="pre">default</span></code> must have
+the same type, kind, and rank as <code class="docutils literal notranslate"><span class="pre">value</span></code>. If the named parameter does
+not exist, it is created with the value prescribed by <code class="docutils literal notranslate"><span class="pre">default</span></code>, and
+that value is returned in <code class="docutils literal notranslate"><span class="pre">value</span></code>. It is an error if the named parameter
+does not exist and <code class="docutils literal notranslate"><span class="pre">default</span></code> is not present, if the named parameter is a
+sublist, or if the type, kind, and rank of <code class="docutils literal notranslate"><span class="pre">value</span></code> does not match the
+stored value. Use <code class="docutils literal notranslate"><span class="pre">get_any</span></code> when the type of the parameter value is not
+one of those handled by this method.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call plist%get_any(name, value [,stat [,errmsg]] [,default])
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Retrieves the value of the parameter <code class="docutils literal notranslate"><span class="pre">name</span></code>.  A copy of the value is
+returned in <code class="docutils literal notranslate"><span class="pre">value</span></code>, which is an allocatable <code class="docutils literal notranslate"><span class="pre">class(*)</span></code> variable or
+rank-1 or rank-2 array.  This is a more general version of <code class="docutils literal notranslate"><span class="pre">get</span></code> that
+can retrieve any type of parameter value. The drawback of <code class="docutils literal notranslate"><span class="pre">get_any</span></code> is
+that application code must use a <code class="docutils literal notranslate"><span class="pre">select</span> <span class="pre">type</span></code> construct to access the
+returned value, making it more cumbersome. If present, the optional
+argument <code class="docutils literal notranslate"><span class="pre">default</span></code> must have the same rank as <code class="docutils literal notranslate"><span class="pre">value</span></code>. If the named
+parameter does not exist, it is created with the value prescribed by
+<code class="docutils literal notranslate"><span class="pre">default</span></code>, and that value is returned in <code class="docutils literal notranslate"><span class="pre">value</span></code>.  It is an error if
+the named parameter does not exist and <code class="docutils literal notranslate"><span class="pre">default</span></code> is not present. It is
+an error if the named parameter is a sublist. It is an error if the rank
+of <code class="docutils literal notranslate"><span class="pre">value</span></code> does not match that of the stored value of the named
+parameter.</p>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Arrays returned by <code class="docutils literal notranslate"><span class="pre">get</span></code> and <code class="docutils literal notranslate"><span class="pre">get_any</span></code> will have the default index
+lower bounds of 1 and not the lower bounds of the array passed to <code class="docutils literal notranslate"><span class="pre">set</span></code>.
+This is an unfortunate consequence of the semantics of array passing in
+Fortran.</p>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call plist%set_path(path)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Sets the path of the parameter list to the supplied <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc6901">JSON Pointer</a>. This subroutine is not normally
+needed, because the path of a parameter list has an automatically defined
+JSON Pointer value: a local <code class="docutils literal notranslate"><span class="pre">parameter_list</span></code> variable has the empty
+string as its root path, and the path of a parameter list created by
+<code class="docutils literal notranslate"><span class="pre">sublist</span></code> appends <code class="docutils literal notranslate"><span class="pre">/</span></code> and the sublist parameter name to its parent
+path. Within a name, <code class="docutils literal notranslate"><span class="pre">~</span></code> is escaped as <code class="docutils literal notranslate"><span class="pre">~0</span></code> and <code class="docutils literal notranslate"><span class="pre">/</span></code> as <code class="docutils literal notranslate"><span class="pre">~1</span></code>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This replaces the former JSONPath-style paths, such as <code class="docutils literal notranslate"><span class="pre">$.solver</span></code>.
+Code that passes a value to <code class="docutils literal notranslate"><span class="pre">set_path</span></code> must now supply a JSON Pointer,
+such as <code class="docutils literal notranslate"><span class="pre">/solver</span></code>. Code that consumes or displays values returned by
+<code class="docutils literal notranslate"><span class="pre">path()</span></code> may also need to be updated for the new syntax.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="type-bound-functions">
+<h3>Type-bound functions<a class="headerlink" href="#type-bound-functions" title="Link to this heading">¶</a></h3>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sublist =&gt; plist%sublist(name [,stat [,errmsg]])
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns a <code class="docutils literal notranslate"><span class="pre">type(parameter_list)</span></code> pointer to the named parameter
+sublist.  The parameter is created with an empty sublist value if it
+does not already exist. It is an error if the parameter exists but is
+not a sublist.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flag = plist%is_parameter(name)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns true if there is a parameter with the given <code class="docutils literal notranslate"><span class="pre">name</span></code>;
+otherwise false.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flag = plist%is_sublist(name)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns true if there is a sublist parameter with the given <code class="docutils literal notranslate"><span class="pre">name</span></code>;
+otherwise false.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flag = plist%is_scalar(name)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns true if there is a scalar-valued parameter with the given <code class="docutils literal notranslate"><span class="pre">name</span></code>;
+otherwise false.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flag = plist%is_vector(name)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns true if there is a vector-valued parameter with the given <code class="docutils literal notranslate"><span class="pre">name</span></code>;
+otherwise false.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flag = plist%is_matrix(name)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns true if there is a matrix-valued parameter with the given <code class="docutils literal notranslate"><span class="pre">name</span></code>;
+otherwise false.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>n = plist%count()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns the number of parameters stored in the parameter list.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>path = plist%path()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns the path of the parameter list; see <code class="docutils literal notranslate"><span class="pre">set_path</span></code>.</p>
+</div>
+</div>
+<div class="admonition caution" id="caution">
+<p class="admonition-title">Caution</p>
+<p>Derived type values with pointer components, direct or indirect, require
+careful handling. Values are stored as sourced-allocation copies of those
+passed to <code class="docutils literal notranslate"><span class="pre">set</span></code>. This makes a <em>shallow</em> copy of any direct or indirect
+pointer component: the original pointer and its copy share the same target,
+and no copy of the target is made. The same applies to <code class="docutils literal notranslate"><span class="pre">parameter_list</span></code>
+assignment, whose values in the left-hand side are sourced-allocation copies
+of those in the right-hand side.</p>
+</div>
+</section>
+</section>
+<section id="the-parameter-list-iterator-derived-type">
+<h2>The parameter_list_iterator derived type<a class="headerlink" href="#the-parameter-list-iterator-derived-type" title="Link to this heading">¶</a></h2>
+<p>Parameter values in a <code class="docutils literal notranslate"><span class="pre">parameter_list</span></code> can be accessed directly when their
+names are known. The <code class="docutils literal notranslate"><span class="pre">parameter_list_iterator</span></code> type provides an iterator for
+traversing the parameters, visiting each parameter exactly once. A
+<code class="docutils literal notranslate"><span class="pre">parameter_list_iterator</span></code> is positioned either at a specific parameter of its
+associated list, or at a distinguished end position (<em>the-end</em>).</p>
+<p>Scalar assignment is defined for
+<code class="docutils literal notranslate"><span class="pre">parameter_list_iterator</span></code> objects. After assignment, the left-hand side
+refers to the same parameter list and position as the right-hand side.
+Subsequent changes to one iterator do not affect the
+other. An iterator object is normally defined by assignment from a structure
+constructor expression; see below.</p>
+<p>An iterator is associated with a particular <code class="docutils literal notranslate"><span class="pre">parameter_list</span></code>. If the
+underlying parameter list is modified (for example, by adding or removing
+parameters), any associated iterators become invalid. Further use of such
+iterators results in undefined behavior.</p>
+<p>The order in which parameters are visited is unspecified. Applications
+must not rely on any particular iteration order.</p>
+<section id="constructor">
+<h3>Constructor<a class="headerlink" href="#constructor" title="Link to this heading">¶</a></h3>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>iter = parameter_list_iterator(plist [,sublists_only])
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns an iterator positioned at the initial parameter of the parameter
+list <code class="docutils literal notranslate"><span class="pre">plist</span></code>, or the-end if the parameter list is empty. If the optional
+logical argument <code class="docutils literal notranslate"><span class="pre">sublists_only</span></code> is present with value true, parameters
+other than sublists are skipped by the iterator.</p>
+</div>
+</div>
+<p>Constructor expressions are used to initialize iterator objects:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="k">type</span><span class="p">(</span><span class="n">parameter_list</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">plist</span>
+<span class="k">type</span><span class="p">(</span><span class="n">parameter_list_iterator</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iter</span>
+<span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parameter_list_iterator</span><span class="p">(</span><span class="n">plist</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="type-bound-subroutine">
+<h3>Type-bound subroutine<a class="headerlink" href="#type-bound-subroutine" title="Link to this heading">¶</a></h3>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call iter%next()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Advances the iterator to the next parameter in the list, or to the-end if
+there are no more parameters remaining to be visited. If the iterator is
+already at <em>the-end</em>, the call has no effect.</p>
+</div>
+</div>
+</section>
+<section id="id1">
+<h3>Type-bound functions<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>Unless otherwise noted, the following functions require that the iterator
+not be positioned at <em>the-end</em>.</p>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flag = iter%at_end()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns true if the iterator is positioned at the-end; otherwise false.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>name = iter%name()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns the name of the current parameter.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flag = iter%is_sublist()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns true if the current parameter value is a sublist; otherwise false.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flag = iter%is_scalar()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns true if the current parameter has a scalar value; otherwise
+false.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flag = iter%is_vector()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns true if the current parameter has a rank-1 array value; otherwise
+false.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flag = iter%is_matrix()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns true if the current parameter has a rank-2 array value; otherwise
+false.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sublist =&gt; iter%sublist()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns a <code class="docutils literal notranslate"><span class="pre">parameter_list</span></code> pointer associated with the current parameter
+value if it is a sublist; otherwise it returns a <code class="docutils literal notranslate"><span class="pre">null()</span></code> pointer.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>scalar =&gt; iter%scalar()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns a <code class="docutils literal notranslate"><span class="pre">class(*)</span></code> pointer to the current parameter value if it is a
+scalar value; otherwise it returns a <code class="docutils literal notranslate"><span class="pre">null()</span></code> pointer.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>vector =&gt; iter%vector()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns a <code class="docutils literal notranslate"><span class="pre">class(*)</span></code> rank-1 array pointer to the current parameter value
+if it is a vector value; otherwise it returns a <code class="docutils literal notranslate"><span class="pre">null()</span></code> pointer.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>matrix =&gt; iter%matrix()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns a <code class="docutils literal notranslate"><span class="pre">class(*)</span></code> rank-2 array pointer to the current parameter value
+if it is a matrix value; otherwise it returns a <code class="docutils literal notranslate"><span class="pre">null()</span></code> pointer.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>n = iter%count()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns the number of remaining parameters, including the current one.</p>
+</div>
+</div>
+<p>Parameter list values are stored internally in objects of class
+<code class="docutils literal notranslate"><span class="pre">parameter_value</span></code>. There are four different concrete extensions of this
+abstract type: <code class="docutils literal notranslate"><span class="pre">any_scalar</span></code>, which stores a scalar value of any intrinsic
+or derived type; <code class="docutils literal notranslate"><span class="pre">any_vector</span></code>, which stores a rank-1 array value of any
+intrinsic or derived type; <code class="docutils literal notranslate"><span class="pre">any_matrix</span></code>, which stores a rank-2 array value
+of any intrinsic or derived type; and <code class="docutils literal notranslate"><span class="pre">parameter_list</span></code> itself. This internal
+implementation detail is typically not relevant to users; all of the procedures
+described so far hide this detail, for example. The following procedure is
+the exception.</p>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>value =&gt; iter%value()
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Returns a <code class="docutils literal notranslate"><span class="pre">class(parameter_value)</span></code> pointer to an object that holds
+the value of the current parameter. The iterator must not be positioned
+at the-end. A <code class="docutils literal notranslate"><span class="pre">select</span> <span class="pre">type</span></code> construct with type-guard blocks for each
+possible dynamic type is required to access the value. In most cases, the
+preceding functions are more convenient. For example, with sublists it is
+easier to use the <code class="docutils literal notranslate"><span class="pre">is_sublist</span></code> method to identify whether the current
+parameter is a sublist, and if so use the <code class="docutils literal notranslate"><span class="pre">sublist</span></code> method to access the
+sublist.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="parameter-list-input-output-using-json">
+<h2>Parameter list input/output using JSON<a class="headerlink" href="#parameter-list-input-output-using-json" title="Link to this heading">¶</a></h2>
+<p>This section describes the JSON subset supported by <code class="docutils literal notranslate"><span class="pre">parameter_list_json</span></code>.
+JSON is a widely used data interchange format. A parameter list whose primitive
+values are of intrinsic types (integer, real, character, logical) can be
+represented quite naturally as JSON text, subject to the following restrictions:</p>
+<ul class="simple">
+<li><p>A parameter list is represented by a JSON <em>object</em>, which is an unordered
+list of comma-separated <em>name</em> : <em>value</em> pairs enclosed in braces
+(<code class="docutils literal notranslate"><span class="pre">{</span></code> and <code class="docutils literal notranslate"><span class="pre">}</span></code>).</p></li>
+<li><p>A parameter name and value are represented by a <em>name</em> : <em>value</em> pair
+of the object:</p>
+<ul>
+<li><p>A <em>name</em> is a string enclosed in double quotes.</p></li>
+<li><p>A <em>value</em> may be a string (in double quotes), an integer, a real
+number, or a boolean (the tokens <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code>).</p></li>
+<li><p>A <em>value</em> may also be a JSON <em>array</em>, which is an ordered list of
+comma-separated <em>values</em> enclosed in brackets (<code class="docutils literal notranslate"><span class="pre">[</span></code> and <code class="docutils literal notranslate"><span class="pre">]</span></code>). To
+represent an array parameter value, the values in a JSON array are
+restricted to scalars of the same primitive type or such JSON arrays
+themselves. Nesting, however, is limited to 1 level (rank-2 arrays)
+and the sub-arrays must all have the same length. The values are listed
+in Fortran array element order. In other words, JSON arrays are limited
+to structures that correspond exactly to a rank-1 or rank-2 Fortran array
+of intrinsic type. JSON generally allows jagged arrays of any JSON values,
+possibly of differing types.</p></li>
+<li><p>A <em>value</em> may also be a JSON object that represents a parameter sublist.</p></li>
+<li><p>Null values (the token <code class="docutils literal notranslate"><span class="pre">null</span></code>) are not allowed.</p></li>
+<li><p>0-sized arrays are not allowed.</p></li>
+</ul>
+</li>
+<li><p>Stream input allows comments, including text from <code class="docutils literal notranslate"><span class="pre">//</span></code> to the end of the
+line.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">parameter_list_json</span></code> module provides the following procedures for
+creating a parameter list object from JSON text and for producing a JSON
+text representation of a parameter list object.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The JSON reader stores booleans as default-kind logicals, integers as
+default-kind integers, and real numbers as <code class="docutils literal notranslate"><span class="pre">real(real64)</span></code>. Integers outside
+the default integer range produce an input error, including in arrays.</p>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call parameter_list_from_json_stream(unit, plist, errmsg)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Reads JSON text from the given logical <code class="docutils literal notranslate"><span class="pre">unit</span></code>, which must be connected for
+unformatted stream access, and creates the corresponding parameter list, as
+described above. The intent-out <code class="docutils literal notranslate"><span class="pre">type(parameter_list)</span></code> pointer argument
+<code class="docutils literal notranslate"><span class="pre">plist</span></code> returns the created parameter list. An unassociated return value
+indicates an error, in which case errmsg is assigned an explanatory message.
+The stream must contain one complete JSON object, with optional whitespace
+and comments before and after it.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call parameter_list_from_json_stream(unit, name, plist, errmsg)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Sets the root path to the JSON Pointer supplied in <code class="docutils literal notranslate"><span class="pre">name</span></code> before reading
+the stream. For example, with <code class="docutils literal notranslate"><span class="pre">name='/solver'</span></code>, a sublist called
+<code class="docutils literal notranslate"><span class="pre">options</span></code> has the path <code class="docutils literal notranslate"><span class="pre">/solver/options</span></code>. The default root path is the
+empty string. Changing the root path later leaves existing sublist paths
+unchanged.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call parameter_list_from_json_string(string, plist, errmsg)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Reads one complete JSON object from the character variable <code class="docutils literal notranslate"><span class="pre">string</span></code>.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call parameters_from_json_stream(unit, plist, stat, errmsg)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>This differs from <code class="docutils literal notranslate"><span class="pre">parameter_list_from_json_stream</span></code> in that <code class="docutils literal notranslate"><span class="pre">plist</span></code>
+is an intent-inout variable and the parameters read from the stream are
+<em>added</em> to <code class="docutils literal notranslate"><span class="pre">plist</span></code>. In the event of an error, the integer <code class="docutils literal notranslate"><span class="pre">stat</span></code>
+returns a non-zero value, and the allocatable deferred-length character
+argument <code class="docutils literal notranslate"><span class="pre">errmsg</span></code> is assigned an explanatory error message.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call parameters_from_json_string(string, plist, stat, errmsg)
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Does exactly the same thing as <code class="docutils literal notranslate"><span class="pre">parameters_from_json_stream</span></code> except that
+the JSON text is read from the character variable <code class="docutils literal notranslate"><span class="pre">string</span></code>.</p>
+</div>
+</div>
+<div class="method-doc docutils container">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>call parameter_list_to_json(plist, unit [,real_fmt] [,compact])
+</pre></div>
+</div>
+<div class="method-description docutils container">
+<p>Writes the JSON text representation of the parameter list <code class="docutils literal notranslate"><span class="pre">plist</span></code>
+to <code class="docutils literal notranslate"><span class="pre">unit</span></code>, which must be connected for formatted write access.
+Values other than sublists must be intrinsic types representable in JSON:
+logical, integer, real, or character.
+The writer escapes quotation marks, backslashes, and control characters
+in both parameter names and string values. Set <code class="docutils literal notranslate"><span class="pre">compact=.true.</span></code> to
+write a single line without indentation.</p>
+<p>By default, the writer uses <code class="docutils literal notranslate"><span class="pre">ES24.16E3</span></code> with a decimal point and
+round-to-nearest conversion. The 17 significant digits preserve binary64
+precision and the three-digit exponent field retains the <code class="docutils literal notranslate"><span class="pre">E</span></code> for values
+such as <code class="docutils literal notranslate"><span class="pre">1.0e100</span></code>. Use <code class="docutils literal notranslate"><span class="pre">real_fmt</span></code> to supply a different edit descriptor.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>JSON is very strict about the syntax of a real number. In particular, the
+decimal point must be preceded by and followed by a digit. For some real
+edit descriptors (depending on compiler) the output will not be strictly
+valid JSON. For example, outputting <code class="docutils literal notranslate"><span class="pre">1.</span></code> or <code class="docutils literal notranslate"><span class="pre">.1</span></code> instead of <code class="docutils literal notranslate"><span class="pre">1.0</span></code>
+or <code class="docutils literal notranslate"><span class="pre">0.1</span></code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="petaca-version-history">
+<h2>Petaca version history<a class="headerlink" href="#petaca-version-history" title="Link to this heading">¶</a></h2>
+<p>New in v24.12</p>
+<ul class="simple">
+<li><p>Expanded Complex Support: Support for 32 and 64-bit complex arguments has been added to the generic <code class="docutils literal notranslate"><span class="pre">get</span></code> subroutine.</p></li>
+<li><p>Set Subroutine: The <code class="docutils literal notranslate"><span class="pre">set</span></code> subroutine has always supported arguments of any type.</p></li>
+</ul>
+<p>New in v23.12</p>
+<ul class="simple">
+<li><p>Argument Reordering: The optional default argument for <code class="docutils literal notranslate"><span class="pre">get</span></code> and <code class="docutils literal notranslate"><span class="pre">get_any</span></code> has been moved to the last position.</p>
+<ul>
+<li><p>Update Requirement: Applications passing this argument without the <code class="docutils literal notranslate"><span class="pre">default=</span></code> keyword will need to be updated.</p></li>
+<li><p>Benefit: This allows the use of <code class="docutils literal notranslate"><span class="pre">stat</span></code> and <code class="docutils literal notranslate"><span class="pre">errmsg</span></code> arguments without needing keywords, making usage less verbose.</p></li>
+</ul>
+</li>
+<li><p>Renamed Procedures: To more accurately reflect their meaning, <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">set_name</span></code> have been renamed to <code class="docutils literal notranslate"><span class="pre">path</span></code> and <code class="docutils literal notranslate"><span class="pre">set_path</span></code>.</p></li>
+<li><p>JSON Enhancements: Optional arguments <code class="docutils literal notranslate"><span class="pre">real_fmt</span></code> and <code class="docutils literal notranslate"><span class="pre">compact</span></code> were added to the <code class="docutils literal notranslate"><span class="pre">parameter_list_to_json</span></code> subroutine.</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          <a class="prev-page" href="installation_guide.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">ParameterList installation guide</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2018–2026, Neil N. Carlson
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Parameter List User Guide</a><ul>
+<li><a class="reference internal" href="#core-capabilities">Core Capabilities</a></li>
+<li><a class="reference internal" href="#a-simple-example">A simple example</a></li>
+<li><a class="reference internal" href="#the-parameter-list-derived-type">The parameter_list derived type</a><ul>
+<li><a class="reference internal" href="#type-bound-subroutines">Type-bound subroutines</a></li>
+<li><a class="reference internal" href="#type-bound-functions">Type-bound functions</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-parameter-list-iterator-derived-type">The parameter_list_iterator derived type</a><ul>
+<li><a class="reference internal" href="#constructor">Constructor</a></li>
+<li><a class="reference internal" href="#type-bound-subroutine">Type-bound subroutine</a></li>
+<li><a class="reference internal" href="#id1">Type-bound functions</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#parameter-list-input-output-using-json">Parameter list input/output using JSON</a></li>
+<li><a class="reference internal" href="#petaca-version-history">Petaca version history</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=593c20c8"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

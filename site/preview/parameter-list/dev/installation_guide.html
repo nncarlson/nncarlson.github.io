@@ -1,0 +1,610 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Parameter List User Guide" href="parameter_lists.html"><link rel="prev" title="Parameter List for Fortran" href="index.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>ParameterList installation guide - Parameter List 1.0.0-dev+g61d6484 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=9f66fceb" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">Parameter List 1.0.0-dev+g61d6484 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">Parameter List 1.0.0-dev+g61d6484 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameter_lists.html">User Guide</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/installation_guide.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="parameterlist-installation-guide">
+<h1>ParameterList installation guide<a class="headerlink" href="#parameterlist-installation-guide" title="Link to this heading">¶</a></h1>
+<p>ParameterList can be built as a standalone library or compiled as a
+dependency of your application. Both CMake and the Fortran Package Manager
+(fpm) are supported. A separate library installation is optional.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<p>Use a Fortran 2018 compiler. CMake builds require CMake 3.21 or newer.
+The fpm build has been tested with fpm 0.13.0.
+Tested compilers include GNU Fortran, NAG, Intel ifx, and LLVM Flang.</p>
+<p>ParameterList uses <a class="reference external" href="https://github.com/nncarlson/fyajl">fYAJL</a> to read
+JSON. With CMake, you can use an existing fYAJL 2.x installation.
+By default, CMake searches for one first. If it finds none, it downloads
+and builds fYAJL for you. The fpm build fetches fYAJL from GitHub.</p>
+<p>If you use an existing fYAJL installation, build ParameterList with the
+same Fortran compiler used to build fYAJL. Fortran module files
+are compiler-specific. For details on selecting an installation or
+building offline, see <a class="reference internal" href="#parameter-list-fyajl"><span class="std std-ref">Choose how CMake obtains fYAJL</span></a>.</p>
+</section>
+<section id="getting-the-source">
+<h2>Getting the source<a class="headerlink" href="#getting-the-source" title="Link to this heading">¶</a></h2>
+<section id="download-a-release-tarball">
+<h3>Download a release tarball<a class="headerlink" href="#download-a-release-tarball" title="Link to this heading">¶</a></h3>
+<p>Visit the
+<a class="reference external" href="https://github.com/nncarlson/parameter-list/releases">ParameterList Releases page</a>
+and select <strong>Source code (tar.gz)</strong> under <strong>Assets</strong> for the release you
+want to build. For example, to unpack the archive for version 1.0.0:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-xzf<span class="w"> </span>parameter-list-1.0.0.tar.gz
+<span class="nb">cd</span><span class="w"> </span>parameter-list-1.0.0
+</pre></div>
+</div>
+</section>
+<section id="clone-the-repository">
+<h3>Clone the repository<a class="headerlink" href="#clone-the-repository" title="Link to this heading">¶</a></h3>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/nncarlson/parameter-list.git
+<span class="nb">cd</span><span class="w"> </span>parameter-list
+</pre></div>
+</div>
+<p>The default branch contains the development sources. To build from a
+release tag, check out that tag before configuring.</p>
+</section>
+</section>
+<section id="cmake">
+<h2>CMake<a class="headerlink" href="#cmake" title="Link to this heading">¶</a></h2>
+<section id="build-test-and-install">
+<h3>Build, test, and install<a class="headerlink" href="#build-test-and-install" title="Link to this heading">¶</a></h3>
+<p>Set <code class="docutils literal notranslate"><span class="pre">FC</span></code> to your Fortran compiler before the first configuration.
+Then configure, build, and test ParameterList:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>--output-on-failure
+</pre></div>
+</div>
+<p>To use an existing fYAJL installation, add
+<code class="docutils literal notranslate"><span class="pre">-DCMAKE_PREFIX_PATH=/path/to/fyajl</span></code> to the first command, replacing
+<code class="docutils literal notranslate"><span class="pre">/path/to/fyajl</span></code> with the fYAJL installation prefix. To make configuration
+fail if CMake cannot find fYAJL, also add
+<code class="docutils literal notranslate"><span class="pre">-DPARAMETER_LIST_FYAJL_PROVIDER=SYSTEM</span></code>. See <a class="reference internal" href="#parameter-list-fyajl"><span class="std std-ref">Choose how CMake obtains fYAJL</span></a>
+for other options.</p>
+<p>A standalone build produces a shared library by default. For a static
+library, configure with <code class="docutils literal notranslate"><span class="pre">-DBUILD_SHARED_LIBS=OFF</span></code>. Static libraries
+use position-independent code by default. To disable it, add
+<code class="docutils literal notranslate"><span class="pre">-DCMAKE_POSITION_INDEPENDENT_CODE=OFF</span></code>. Use a separate build directory
+when changing compilers.</p>
+<p>To install ParameterList, replace
+<code class="docutils literal notranslate"><span class="pre">/path/to/install</span></code> with your installation prefix and run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--install<span class="w"> </span>build<span class="w"> </span>--prefix<span class="w"> </span>/path/to/install
+</pre></div>
+</div>
+<p>If CMake downloaded fYAJL, this command installs it under the same
+prefix as ParameterList. If CMake found an existing fYAJL installation,
+it leaves it unchanged.</p>
+</section>
+<section id="verify-the-installation">
+<h3>Verify the installation<a class="headerlink" href="#verify-the-installation" title="Link to this heading">¶</a></h3>
+<p>A small CMake consumer is provided in <code class="docutils literal notranslate"><span class="pre">test/packaging</span></code>. After installing
+with CMake, run the following from the ParameterList source directory:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>test/packaging<span class="w"> </span>-B<span class="w"> </span>build/consumer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DCMAKE_PREFIX_PATH<span class="o">=</span>/path/to/install
+cmake<span class="w"> </span>--build<span class="w"> </span>build/consumer
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>build/consumer<span class="w"> </span>--output-on-failure
+</pre></div>
+</div>
+<p>If fYAJL is installed separately and CMake cannot find it, include both
+installation prefixes in <code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code> as shown in
+<a class="reference internal" href="#use-an-installed-library">Use an installed library</a>.</p>
+<p>This exercises the installed package’s module paths and transitive fYAJL
+dependency by building and running a program that reads JSON.</p>
+</section>
+<section id="using-parameterlist-in-your-cmake-project">
+<h3>Using ParameterList in your CMake project<a class="headerlink" href="#using-parameterlist-in-your-cmake-project" title="Link to this heading">¶</a></h3>
+<section id="use-an-installed-library">
+<h4>Use an installed library<a class="headerlink" href="#use-an-installed-library" title="Link to this heading">¶</a></h4>
+<p>Build your application with the same Fortran compiler used to build
+ParameterList and fYAJL. Use compatible compiler options across all three
+builds. With Intel Fortran, use the same module procedure naming
+convention throughout.</p>
+<p>Add the following to your application’s <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.21</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">MyApp</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">Fortran</span><span class="p">)</span>
+
+<span class="nb">find_package</span><span class="p">(</span><span class="s">ParameterList</span><span class="w"> </span><span class="s">CONFIG</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<span class="nb">add_executable</span><span class="p">(</span><span class="s">my_app</span><span class="w"> </span><span class="s">main.F90</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">ParameterList::parameter_list</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Your application does not need to link explicitly against fYAJL.
+<code class="docutils literal notranslate"><span class="pre">ParameterList::parameter_list</span></code> supplies the link dependencies and
+Fortran module search paths for both libraries.</p>
+<p>When you configure the application, CMake must be able to find both
+packages. If you installed them under the same prefix, supply that
+prefix once:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_PREFIX_PATH<span class="o">=</span>/path/to/install
+cmake<span class="w"> </span>--build<span class="w"> </span>build
+</pre></div>
+</div>
+<p>If fYAJL is installed elsewhere and CMake cannot find it automatically,
+include both installation prefixes in <code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'-DCMAKE_PREFIX_PATH=/path/to/parameter-list;/path/to/fyajl'</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">find_package(ParameterList)</span></code> never downloads fYAJL.</p>
+</section>
+<section id="build-as-part-of-an-application">
+<h4>Build as part of an application<a class="headerlink" href="#build-as-part-of-an-application" title="Link to this heading">¶</a></h4>
+<p>Place the ParameterList source tree in <code class="docutils literal notranslate"><span class="pre">external/parameter-list</span></code> within
+your application. You can use a Git submodule or unpack a release archive
+there. Then add the directory to your application’s <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.21</span><span class="p">)</span>
+<span class="nb">project</span><span class="p">(</span><span class="s">MyApp</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">Fortran</span><span class="p">)</span>
+
+<span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">external/parameter-list</span><span class="p">)</span>
+<span class="nb">add_executable</span><span class="p">(</span><span class="s">my_app</span><span class="w"> </span><span class="s">main.F90</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">ParameterList::parameter_list</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This builds the library with the application’s compiler and makes its
+module search paths available through the same target as an installed
+package. No separate installation is required. The same embedded-build
+behavior applies when the source tree is added through CMake’s
+<code class="docutils literal notranslate"><span class="pre">FetchContent</span></code> mechanism.</p>
+<p>Embedded builds omit tests, examples, and documentation by default.
+They inherit the parent project’s <code class="docutils literal notranslate"><span class="pre">BUILD_SHARED_LIBS</span></code> and
+<code class="docutils literal notranslate"><span class="pre">CMAKE_POSITION_INDEPENDENT_CODE</span></code> settings.</p>
+<p>Installing the application also installs ParameterList and any fYAJL
+that ParameterList fetched. To omit both from the installation, use
+the following form of <code class="docutils literal notranslate"><span class="pre">add_subdirectory</span></code> instead:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">external/parameter-list</span><span class="w"> </span><span class="s">EXCLUDE_FROM_ALL</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">EXCLUDE_FROM_ALL</span></code> also excludes ParameterList targets from the
+application’s default build. CMake still builds the library because
+the application links to it.</p>
+<p>If you build shared libraries, make sure the installed application
+can locate them at runtime.</p>
+<p>To include ParameterList’s tests in the application’s test suite, enable
+testing at the top level and set the option before adding the subdirectory:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">enable_testing</span><span class="p">()</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">PARAMETER_LIST_BUILD_TESTING</span><span class="w"> </span><span class="s">ON</span><span class="p">)</span>
+<span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">external/parameter-list</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The default build includes the test executables unless you use
+<code class="docutils literal notranslate"><span class="pre">EXCLUDE_FROM_ALL</span></code>. In that case, build them explicitly before running
+CTest.</p>
+<p>ParameterList’s test names begin with <code class="docutils literal notranslate"><span class="pre">parameter_list.</span></code>, so they can
+be selected with:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-R<span class="w"> </span><span class="s1">'^parameter_list\.'</span><span class="w"> </span>--output-on-failure
+</pre></div>
+</div>
+<p>The test option controls embedded builds only; standalone builds always
+include the tests.</p>
+</section>
+</section>
+<section id="choose-how-cmake-obtains-fyajl">
+<span id="parameter-list-fyajl"></span><h3>Choose how CMake obtains fYAJL<a class="headerlink" href="#choose-how-cmake-obtains-fyajl" title="Link to this heading">¶</a></h3>
+<p>If the parent project already defines <code class="docutils literal notranslate"><span class="pre">fYAJL::fyajl</span></code>, ParameterList
+reuses that target in every provider mode. The parent is responsible for
+supplying a compatible fYAJL 2.x target and arranging for its
+installation if needed.</p>
+<p>Otherwise, set <code class="docutils literal notranslate"><span class="pre">PARAMETER_LIST_FYAJL_PROVIDER</span></code> when configuring:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AUTO</span></code></p></td>
+<td><p>Default. Search for an installed fYAJL 2.x package; fetch and build
+v2.1.1 if no suitable package is found.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SYSTEM</span></code></p></td>
+<td><p>Require an installed fYAJL 2.x package. Do not download it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FETCH</span></code></p></td>
+<td><p>Build fYAJL from source without searching for an installed package.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For example, to reuse an existing installation:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DPARAMETER_LIST_FYAJL_PROVIDER<span class="o">=</span>SYSTEM<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DCMAKE_PREFIX_PATH<span class="o">=</span>/path/to/fyajl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DCMAKE_INSTALL_PREFIX<span class="o">=</span>/path/to/install
+</pre></div>
+</div>
+<p>For an offline CMake build, supply a local fYAJL v2.1.1 source tree:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DPARAMETER_LIST_FYAJL_PROVIDER<span class="o">=</span>FETCH<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DFETCHCONTENT_SOURCE_DIR_FYAJL<span class="o">=</span>/path/to/fyajl
+</pre></div>
+</div>
+<p>The source-tree override avoids downloading fYAJL; the local tree must
+already contain the required source.</p>
+<p>Installing ParameterList also installs fetched fYAJL and can overwrite an
+existing fYAJL installation in the destination prefix. To reuse it,
+select <code class="docutils literal notranslate"><span class="pre">SYSTEM</span></code> and identify its prefix at configuration time.
+Passing a new prefix only to <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">--install</span></code> does not change the
+dependency selected during configuration.</p>
+</section>
+</section>
+<section id="fpm">
+<h2>fpm<a class="headerlink" href="#fpm" title="Link to this heading">¶</a></h2>
+<section id="use-as-an-application-dependency">
+<h3>Use as an application dependency<a class="headerlink" href="#use-as-an-application-dependency" title="Link to this heading">¶</a></h3>
+<p>To use a release of ParameterList, add the following dependency to your
+application’s <code class="docutils literal notranslate"><span class="pre">fpm.toml</span></code>:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[dependencies]</span>
+<span class="n">parameter-list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/nncarlson/parameter-list.git"</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"v1.0.0"</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Alternatively, specify a local source tree using a path relative to
+the application’s <code class="docutils literal notranslate"><span class="pre">fpm.toml</span></code>:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[dependencies]</span>
+<span class="n">parameter-list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"external/parameter-list"</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Your application can then use <code class="docutils literal notranslate"><span class="pre">parameter_list_type</span></code> and
+<code class="docutils literal notranslate"><span class="pre">parameter_list_json</span></code> directly without a separate installation.</p>
+<p>ParameterList’s manifest declares fYAJL at Git tag <code class="docutils literal notranslate"><span class="pre">v2.1.1</span></code>.
+The fpm build fetches this dependency automatically, even when
+ParameterList itself is a local path dependency.</p>
+</section>
+<section id="build-and-test-parameterlist">
+<h3>Build and test ParameterList<a class="headerlink" href="#build-and-test-parameterlist" title="Link to this heading">¶</a></h3>
+<p>From the ParameterList source directory, build the library and run its tests:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>fpm<span class="w"> </span>build
+fpm<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+</div>
+<p>For the example programs, see <a class="reference internal" href="#running-the-examples">Running the examples</a>.</p>
+</section>
+</section>
+<section id="running-the-examples">
+<h2>Running the examples<a class="headerlink" href="#running-the-examples" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">parameter_list_example</span></code> constructs and traverses a parameter list in
+Fortran. <code class="docutils literal notranslate"><span class="pre">json_input_example</span></code> reads a JSON file and writes the resulting
+list as JSON. Run both examples from the top of the source tree.</p>
+<p>After a standalone CMake build, run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>build/example/parameter_list_example
+build/example/json_input_example<span class="w"> </span>example/input.json
+</pre></div>
+</div>
+<p>With fpm, run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>fpm<span class="w"> </span>run<span class="w"> </span>--example<span class="w"> </span>parameter_list_example
+fpm<span class="w"> </span>run<span class="w"> </span>--example<span class="w"> </span>json_input_example<span class="w"> </span>--<span class="w"> </span>example/input.json
+</pre></div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="parameter_lists.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Parameter List User Guide</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Home</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2018–2026, Neil N. Carlson
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">ParameterList installation guide</a><ul>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#getting-the-source">Getting the source</a><ul>
+<li><a class="reference internal" href="#download-a-release-tarball">Download a release tarball</a></li>
+<li><a class="reference internal" href="#clone-the-repository">Clone the repository</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#cmake">CMake</a><ul>
+<li><a class="reference internal" href="#build-test-and-install">Build, test, and install</a></li>
+<li><a class="reference internal" href="#verify-the-installation">Verify the installation</a></li>
+<li><a class="reference internal" href="#using-parameterlist-in-your-cmake-project">Using ParameterList in your CMake project</a><ul>
+<li><a class="reference internal" href="#use-an-installed-library">Use an installed library</a></li>
+<li><a class="reference internal" href="#build-as-part-of-an-application">Build as part of an application</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#choose-how-cmake-obtains-fyajl">Choose how CMake obtains fYAJL</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fpm">fpm</a><ul>
+<li><a class="reference internal" href="#use-as-an-application-dependency">Use as an application dependency</a></li>
+<li><a class="reference internal" href="#build-and-test-parameterlist">Build and test ParameterList</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#running-the-examples">Running the examples</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=593c20c8"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>
