@@ -1,0 +1,5 @@
+[parameter-list]
+name = "ParameterList"
+repository = "nncarlson/parameter-list"
+branch = "master"
+docs = "doc/sphinx"

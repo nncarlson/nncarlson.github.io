@@ -1,0 +1,72 @@
+name: Publish documentation
+run-name: Publish ${{ inputs.project }} ${{ inputs.version }}
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project key in projects.toml
+        required: true
+        default: parameter-list
+      version:
+        description: dev for a preview, or a release tag such as v1.0.0
+        required: true
+        default: dev
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: ${{ inputs.project }}
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python scripts/publish.py build "$PROJECT" "$VERSION" "$RUNNER_TEMP/manual"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: manual
+          path: ${{ runner.temp }}/manual/html
+          if-no-files-found: error
+          retention-days: 1
+
+  archive:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: archive-manuals
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v8
+        with:
+          name: manual
+          path: ${{ runner.temp }}/manual/html
+      - run: python3 scripts/publish.py publish "$PROJECT" "$VERSION" "$RUNNER_TEMP/manual"
+      - name: Record published files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- site
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish $PROJECT $VERSION from $(cat "$RUNNER_TEMP/manual/html/revision.txt")"
+            git push origin HEAD:main
+          fi
+
+  deploy:
+    needs: archive
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
