@@ -1,0 +1,30 @@
+.manual-version {
+  display: block;
+  padding: 0 1rem 1rem;
+  font-size: .8rem;
+  color: var(--color-foreground-secondary);
+}
+
+.manual-version select {
+  display: block;
+  width: 100%;
+  margin-top: .35rem;
+  padding: .45rem .5rem;
+  font: inherit;
+  font-size: .9rem;
+  color: var(--color-foreground-primary);
+  background-color: var(--color-sidebar-background);
+  border: 1px solid var(--color-foreground-border);
+  border-radius: .3rem;
+  cursor: pointer;
+}
+
+.manual-version select:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.manual-version select:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}

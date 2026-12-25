@@ -43,27 +43,45 @@ def build(config, version, work):
     (work / "html" / "revision.txt").write_text(revision + "\n")
 
 
+def add_selector(directory):
+    """Link the shared assets once when archiving a Furo manual."""
+    assets = ('<link rel="stylesheet" href="/versions.css">\n'
+              '<script defer src="/versions.js"></script>\n')
+    for page in directory.rglob("*.html"):
+        html = page.read_text()
+        if 'class="sidebar-brand"' in html and assets not in html:
+            page.write_text(html.replace("</head>", assets + "</head>", 1))
+
+
 def refresh_index():
     sections = []
+    versions = {}
     for key, config in PROJECTS.items():
         base = SITE / key
         releases = [p.name for p in base.glob("v*") if (p / "index.html").is_file()
                     and re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", p.name)]
         releases.sort(key=lambda v: tuple(map(int, v[1:].split("."))), reverse=True)
         links = []
+        entries = []
         if releases:
             latest = releases[0]
             (base / "index.html").write_text(
                 f'<!doctype html><meta charset="utf-8"><title>{escape(config["name"])}</title>'
                 f'<meta http-equiv="refresh" content="0; url={latest}/">'
                 f'<a href="{latest}/">Latest release ({latest})</a>\n')
-            (base / "versions.json").write_text(json.dumps(releases, indent=2) + "\n")
+            for version in releases:
+                label = version[1:] + (" (latest stable)" if version == latest else "")
+                entries.append({"label": label, "path": f"/{key}/{version}/"})
             links.extend(f'<a href="{key}/{v}/">{v}</a>' for v in releases)
         dev = destination(key, "dev")
         if (dev / "index.html").is_file():
             links.append(f'<a href="{dev.relative_to(SITE)}/">Development preview</a>')
+            entries.insert(0, {"label": f'Development ({config["branch"]})',
+                               "path": f"/{dev.relative_to(SITE)}/"})
         if links:
+            versions[key] = entries
             sections.append(f'<h2>{escape(config["name"])}</h2>\n<p>{" · ".join(links)}</p>')
+    (SITE / "versions.json").write_text(json.dumps(versions, indent=2) + "\n")
     (SITE / "index.html").write_text("""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -99,6 +117,7 @@ def main():
     if dest.exists():
         shutil.rmtree(dest)  # Only development previews can be replaced.
     shutil.copytree(html, dest)
+    add_selector(dest)
     refresh_index()
 
 

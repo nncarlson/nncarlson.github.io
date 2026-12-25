@@ -24,6 +24,17 @@ The workflow commits the generated site to this repository, then deploys
 it. To retry a deployment without rebuilding, run **Deploy documentation
 site** on `main`. Pushes to `site/` also deploy the site.
 
+## Sidebar version selector
+
+The publisher adds links to the shared stylesheet and script when it archives
+a Furo manual. The selector appears below the sidebar title. It reads
+`/versions.json` on each visit, so publishing a new version updates the choices
+in older manuals without rebuilding them. With only one version published,
+the selector displays that version and stays disabled.
+
+Switching versions keeps the current page and section when possible. If the
+page is missing, the selector opens the selected manual's home page.
+
 ## Add a project
 
 Add a table to `projects.toml` for a trusted public repository. Use a
